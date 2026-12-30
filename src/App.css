@@ -372,3 +372,69 @@
     font-size: 11px;
   }
 }
+
+.add-task-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+
+.add-task-form h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.add-task-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-task-form label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.add-task-form input,
+.add-task-form textarea,
+.add-task-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+}
+
+.add-task-form input:focus,
+.add-task-form textarea:focus,
+.add-task-form select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.form-error {
+  color: #b42318;
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.add-task-form .primary-button {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  .add-task-form {
+    padding: 16px;
+  }
+
+  .add-task-form .primary-button {
+    width: 100%;
+  }
+}
+

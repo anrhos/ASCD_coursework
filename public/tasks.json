@@ -1,0 +1,73 @@
+
+[
+  {
+    "id": 1,
+    "title": "Complete coursework research",
+    "description": "Review requirements and prepare notes.",
+    "priority": "High",
+    "completed": true
+  },
+  {
+    "id": 2,
+    "title": "Study React components",
+    "description": "Practise JSX and reusable components.",
+    "priority": "Medium",
+    "completed": true
+  },
+  {
+    "id": 3,
+    "title": "Set up GitHub repository",
+    "description": "Initialise the coursework project.",
+    "priority": "Low",
+    "completed": true
+  },
+  {
+    "id": 4,
+    "title": "Learn React hooks",
+    "description": "Understand useState and useEffect.",
+    "priority": "High",
+    "completed": false
+  },
+  {
+    "id": 5,
+    "title": "Practise TypeScript",
+    "description": "Learn interfaces and types.",
+    "priority": "Medium",
+    "completed": false
+  },
+  {
+    "id": 6,
+    "title": "Design dashboard",
+    "description": "Improve the dashboard layout.",
+    "priority": "Low",
+    "completed": false
+  },
+  {
+    "id": 7,
+    "title": "Read documentation",
+    "description": "Explore React official documentation.",
+    "priority": "Medium",
+    "completed": false
+  },
+  {
+    "id": 8,
+    "title": "Review CSS",
+    "description": "Practise responsive styling.",
+    "priority": "Low",
+    "completed": false
+  },
+  {
+    "id": 9,
+    "title": "Prepare project report",
+    "description": "Document project development.",
+    "priority": "High",
+    "completed": false
+  },
+  {
+    "id": 10,
+    "title": "Test application",
+    "description": "Check the application for errors.",
+    "priority": "Medium",
+    "completed": false
+  }
+]
