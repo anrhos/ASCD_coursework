@@ -1,5 +1,6 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import './App.css'
 
 import Sidebar from './components/sidebar'
@@ -15,38 +16,41 @@ type Task = {
 }
 
 function App() {
-  const [tasks, setTasks] = useState<Task[]>([
-    {
-      id: 1,
-      title: 'Complete coursework research',
-      description: 'Review requirements and prepare notes.',
-      priority: 'High',
-      completed: true,
-    },
-    {
-      id: 2,
-      title: 'Study React components',
-      description: 'Practise JSX and reusable components.',
-      priority: 'Medium',
-      completed: true,
-    },
-    {
-      id: 3,
-      title: 'Set up GitHub repository',
-      description: 'Initialise the coursework project.',
-      priority: 'Low',
-      completed: true,
-    },
-  ])
+  const [tasks, setTasks] = useState<Task[]>([])
+  const [loading, setLoading] = useState(true)
+  const [fetchError, setFetchError] = useState('')
 
-  // Form state
   const [showForm, setShowForm] = useState(false)
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [priority, setPriority] = useState<Task['priority']>('Medium')
   const [error, setError] = useState('')
 
-  // Toggle task completion
+  useEffect(() => {
+    const loadTasks = async () => {
+      try {
+        setLoading(true)
+        setFetchError('')
+
+        const response = await fetch('/tasks.json')
+
+        if (!response.ok) {
+          throw new Error('Failed to load tasks')
+        }
+
+        const data: Task[] = await response.json()
+        setTasks(data)
+      } catch (err) {
+        console.error(err)
+        setFetchError('Unable to load tasks. Please try again.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadTasks()
+  }, [])
+
   const handleToggleTask = (taskId: number) => {
     setTasks((currentTasks) =>
       currentTasks.map((task) =>
@@ -57,8 +61,7 @@ function App() {
     )
   }
 
-  // Add a new task
-  const handleAddTask = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleAddTask = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     if (!title.trim()) {
@@ -66,13 +69,13 @@ function App() {
       return
     }
 
-    if (!description.trim()) {
-      setError('Please enter a task description.')
+    if (title.trim().length < 3) {
+      setError('Title must contain at least 3 characters.')
       return
     }
 
-    if (title.trim().length < 3) {
-      setError('Task title must contain at least 3 characters.')
+    if (!description.trim()) {
+      setError('Please enter a task description.')
       return
     }
 
@@ -86,7 +89,6 @@ function App() {
 
     setTasks((currentTasks) => [...currentTasks, newTask])
 
-    // Reset the form
     setTitle('')
     setDescription('')
     setPriority('Medium')
@@ -139,22 +141,22 @@ function App() {
                 <input
                   id="task-title"
                   type="text"
-                  placeholder="Enter task title"
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
+                  placeholder="Enter task title"
                   maxLength={80}
                 />
 
                 <label htmlFor="task-description">Description</label>
                 <textarea
                   id="task-description"
-                  placeholder="Enter task description"
                   value={description}
                   onChange={(event) =>
                     setDescription(event.target.value)
                   }
-                  maxLength={200}
+                  placeholder="Enter task description"
                   rows={3}
+                  maxLength={200}
                 />
 
                 <label htmlFor="task-priority">Priority</label>
@@ -210,7 +212,11 @@ function App() {
             </div>
 
             <div className="task-list">
-              {tasks.length === 0 ? (
+              {loading ? (
+                <p>Loading tasks...</p>
+              ) : fetchError ? (
+                <p className="form-error">{fetchError}</p>
+              ) : tasks.length === 0 ? (
                 <p>No tasks available. Add a task to get started.</p>
               ) : (
                 tasks.map((task) => (
