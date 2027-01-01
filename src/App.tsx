@@ -26,6 +26,9 @@ function App() {
   const [priority, setPriority] = useState<Task['priority']>('Medium')
   const [error, setError] = useState('')
 
+  const [editingTaskId, setEditingTaskId] = useState<number | null>(null)
+
+  // Load tasks from JSON
   useEffect(() => {
     const loadTasks = async () => {
       try {
@@ -51,6 +54,7 @@ function App() {
     loadTasks()
   }, [])
 
+  // Complete or uncomplete a task
   const handleToggleTask = (taskId: number) => {
     setTasks((currentTasks) =>
       currentTasks.map((task) =>
@@ -61,7 +65,18 @@ function App() {
     )
   }
 
-  const handleAddTask = (event: FormEvent<HTMLFormElement>) => {
+  // Open the form with existing task information
+  const handleEditTask = (task: Task) => {
+    setEditingTaskId(task.id)
+    setTitle(task.title)
+    setDescription(task.description)
+    setPriority(task.priority)
+    setShowForm(true)
+    setError('')
+  }
+
+  // Add or update a task
+  const handleSaveTask = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     if (!title.trim()) {
@@ -79,27 +94,48 @@ function App() {
       return
     }
 
-    const newTask: Task = {
-      id: Date.now(),
-      title: title.trim(),
-      description: description.trim(),
-      priority,
-      completed: false,
+    if (editingTaskId !== null) {
+      // Update existing task
+      setTasks((currentTasks) =>
+        currentTasks.map((task) =>
+          task.id === editingTaskId
+            ? {
+                ...task,
+                title: title.trim(),
+                description: description.trim(),
+                priority,
+              }
+            : task
+        )
+      )
+    } else {
+      // Create new task
+      const newTask: Task = {
+        id: Date.now(),
+        title: title.trim(),
+        description: description.trim(),
+        priority,
+        completed: false,
+      }
+
+      setTasks((currentTasks) => [...currentTasks, newTask])
     }
 
-    setTasks((currentTasks) => [...currentTasks, newTask])
+    // Reset form
+    resetForm()
+  }
 
+  // Clear form and editing state
+  const resetForm = () => {
     setTitle('')
     setDescription('')
     setPriority('Medium')
     setError('')
+    setEditingTaskId(null)
     setShowForm(false)
   }
 
-  const completedTasks = tasks.filter(
-    (task) => task.completed
-  ).length
-
+  const completedTasks = tasks.filter((task) => task.completed).length
   const pendingTasks = tasks.length - completedTasks
 
   return (
@@ -124,8 +160,12 @@ function App() {
               type="button"
               className="primary-button"
               onClick={() => {
-                setShowForm(!showForm)
-                setError('')
+                if (showForm) {
+                  resetForm()
+                } else {
+                  setShowForm(true)
+                  setError('')
+                }
               }}
             >
               {showForm ? 'Cancel' : '+ Add New Task'}
@@ -134,10 +174,13 @@ function App() {
 
           {showForm && (
             <section className="add-task-form">
-              <h2>Create a new task</h2>
+              <h2>
+                {editingTaskId !== null ? 'Edit task' : 'Create a new task'}
+              </h2>
 
-              <form onSubmit={handleAddTask}>
+              <form onSubmit={handleSaveTask}>
                 <label htmlFor="task-title">Task title</label>
+
                 <input
                   id="task-title"
                   type="text"
@@ -148,18 +191,18 @@ function App() {
                 />
 
                 <label htmlFor="task-description">Description</label>
+
                 <textarea
                   id="task-description"
                   value={description}
-                  onChange={(event) =>
-                    setDescription(event.target.value)
-                  }
+                  onChange={(event) => setDescription(event.target.value)}
                   placeholder="Enter task description"
                   rows={3}
                   maxLength={200}
                 />
 
                 <label htmlFor="task-priority">Priority</label>
+
                 <select
                   id="task-priority"
                   value={priority}
@@ -175,7 +218,11 @@ function App() {
                 {error && <p className="form-error">{error}</p>}
 
                 <button type="submit" className="primary-button">
-                  Save Task
+                  {editingTaskId !== null ? 'Save Changes' : 'Save Task'}
+                </button>
+
+                <button type="button" onClick={resetForm}>
+                  Cancel
                 </button>
               </form>
             </section>
@@ -227,6 +274,7 @@ function App() {
                     priority={task.priority}
                     completed={task.completed}
                     onToggle={() => handleToggleTask(task.id)}
+                    onEdit={() => handleEditTask(task)}
                   />
                 ))
               )}

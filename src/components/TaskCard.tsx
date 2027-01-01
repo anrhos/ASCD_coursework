@@ -5,6 +5,7 @@ type TaskCardProps = {
   priority: 'High' | 'Medium' | 'Low'
   completed: boolean
   onToggle: () => void
+  onEdit: () => void
 }
 
 function TaskCard({
@@ -13,6 +14,7 @@ function TaskCard({
   priority,
   completed,
   onToggle,
+  onEdit,
 }: TaskCardProps) {
   return (
     <article className="task-card">
@@ -21,9 +23,7 @@ function TaskCard({
         className={`task-check ${completed ? 'completed' : ''}`}
         onClick={onToggle}
         aria-label={
-          completed
-            ? 'Mark task as pending'
-            : 'Mark task as completed'
+          completed ? 'Mark task as pending' : 'Mark task as completed'
         }
         aria-pressed={completed}
       />
@@ -36,6 +36,10 @@ function TaskCard({
       <span className={`priority ${priority.toLowerCase()}`}>
         {priority}
       </span>
+
+      <button type="button" onClick={onEdit}>
+        Edit
+      </button>
     </article>
   )
 }
