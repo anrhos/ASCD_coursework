@@ -437,4 +437,27 @@
     width: 100%;
   }
 }
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
+.task-actions button {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: white;
+  color: var(--text);
+}
+
+.task-actions button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+@media (max-width: 480px) {
+  .task-actions {
+    flex-wrap: wrap;
+  }
+}

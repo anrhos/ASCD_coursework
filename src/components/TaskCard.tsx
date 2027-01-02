@@ -6,6 +6,7 @@ type TaskCardProps = {
   completed: boolean
   onToggle: () => void
   onEdit: () => void
+  onDelete: () => void
 }
 
 function TaskCard({
@@ -15,6 +16,7 @@ function TaskCard({
   completed,
   onToggle,
   onEdit,
+  onDelete,
 }: TaskCardProps) {
   return (
     <article className="task-card">
@@ -37,9 +39,19 @@ function TaskCard({
         {priority}
       </span>
 
-      <button type="button" onClick={onEdit}>
-        Edit
-      </button>
+      <div className="task-actions">
+        <button type="button" onClick={onEdit}>
+          Edit
+        </button>
+
+        <button
+          type="button"
+          onClick={onDelete}
+          aria-label={`Delete ${title}`}
+        >
+          Delete
+        </button>
+      </div>
     </article>
   )
 }

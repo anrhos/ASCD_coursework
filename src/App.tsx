@@ -65,7 +65,7 @@ function App() {
     )
   }
 
-  // Open the form with existing task information
+  // Open edit form with existing information
   const handleEditTask = (task: Task) => {
     setEditingTaskId(task.id)
     setTitle(task.title)
@@ -75,7 +75,25 @@ function App() {
     setError('')
   }
 
-  // Add or update a task
+  // Delete task with confirmation
+  const handleDeleteTask = (taskId: number) => {
+    const confirmed = window.confirm(
+      'Are you sure you want to delete this task?'
+    )
+
+    if (!confirmed) return
+
+    setTasks((currentTasks) =>
+      currentTasks.filter((task) => task.id !== taskId)
+    )
+
+    // Close edit form if the deleted task was being edited
+    if (editingTaskId === taskId) {
+      resetForm()
+    }
+  }
+
+  // Add or update task
   const handleSaveTask = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
@@ -95,7 +113,6 @@ function App() {
     }
 
     if (editingTaskId !== null) {
-      // Update existing task
       setTasks((currentTasks) =>
         currentTasks.map((task) =>
           task.id === editingTaskId
@@ -109,7 +126,6 @@ function App() {
         )
       )
     } else {
-      // Create new task
       const newTask: Task = {
         id: Date.now(),
         title: title.trim(),
@@ -121,11 +137,10 @@ function App() {
       setTasks((currentTasks) => [...currentTasks, newTask])
     }
 
-    // Reset form
     resetForm()
   }
 
-  // Clear form and editing state
+  // Reset form
   const resetForm = () => {
     setTitle('')
     setDescription('')
@@ -180,7 +195,6 @@ function App() {
 
               <form onSubmit={handleSaveTask}>
                 <label htmlFor="task-title">Task title</label>
-
                 <input
                   id="task-title"
                   type="text"
@@ -191,7 +205,6 @@ function App() {
                 />
 
                 <label htmlFor="task-description">Description</label>
-
                 <textarea
                   id="task-description"
                   value={description}
@@ -202,7 +215,6 @@ function App() {
                 />
 
                 <label htmlFor="task-priority">Priority</label>
-
                 <select
                   id="task-priority"
                   value={priority}
@@ -275,6 +287,7 @@ function App() {
                     completed={task.completed}
                     onToggle={() => handleToggleTask(task.id)}
                     onEdit={() => handleEditTask(task)}
+                    onDelete={() => handleDeleteTask(task.id)}
                   />
                 ))
               )}
